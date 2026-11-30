@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="description" content="Billy's Adventure - Jogo romântico para Yasmim. Colete frutinhas, receba elogios e ganhe um vale pedido do Juan!">
-<meta name="theme-color" content="#1a0a2e">
+<meta name="theme-color" content="#00A3D6">
 <title>boralevantarmor.com - Billy's Adventure</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -14,13 +14,13 @@ body {
     font-family:'Segoe UI',system-ui,sans-serif; color:#fff; overflow:hidden; touch-action:none;
 }
 h1 { font-size:clamp(1.2rem,4vw,2rem); font-weight:700; letter-spacing:.08em; margin-bottom:.3rem;
-    background:linear-gradient(90deg,#ff6bd6,#ffcc00,#00ffe0); -webkit-background-clip:text; background-clip:text; color:transparent; text-align:center; }
+    background:linear-gradient(90deg,#00A3D6,#00D4FF,#7DD3FC); -webkit-background-clip:text; background-clip:text; color:transparent; text-align:center; }
 .subtitle { color:#aaa; margin-bottom:1rem; font-size:.85rem; text-align:center; }
 #ui { display:flex; gap:1rem; margin-bottom:.8rem; font-size:.95rem; flex-wrap:wrap; justify-content:center; }
-#ui span { background:rgba(255,107,214,.1); padding:.4rem .9rem; border-radius:20px; border:1px solid rgba(255,107,214,.3); }
-#highScore { color:#ffcc00; }
-canvas { background:#05050a; border:2px solid #3a0a4a; border-radius:16px;
-    box-shadow:0 0 40px rgba(255,107,214,.2), inset 0 0 80px rgba(0,0,0,.6); touch-action:none; }
+#ui span { background:rgba(0,163,214,.1); padding:.4rem .9rem; border-radius:20px; border:1px solid rgba(0,163,214,.3); }
+#highScore { color:#00D4FF; }
+canvas { background:#05050a; border:2px solid #00A3D6; border-radius:16px;
+    box-shadow:0 0 40px rgba(0,163,214,.2), inset 0 0 80px rgba(0,0,0,.6); touch-action:none; }
 #controls { display:none; }
 @media (max-width:600px) {
     #controls { display:flex; margin-top:1rem; gap:.4rem; }
@@ -33,21 +33,21 @@ canvas { background:#05050a; border:2px solid #3a0a4a; border-radius:16px;
 }
 #overlay.hidden { display:none; }
 #overlay h2 { font-size:clamp(1.3rem,5vw,2.2rem); line-height:1.3; max-width:90%;
-    background:linear-gradient(90deg,#ff6bd6,#ffcc00,#00ffe0); -webkit-background-clip:text; background-clip:text; color:transparent; }
-#overlay p { color:#ddd; font-size:clamp(1rem,3vw,1.2rem); line-height:1.5; max-width:90%; }
+    background:linear-gradient(90deg,#00A3D6,#00D4FF,#7DD3FC); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#overlay p { color:#ddd; font-size:clamp(1rem,3vw,1.2rem); line-height:1.6; max-width:90%; white-space:pre-line; }
 #overlay button {
     padding:.8rem 2rem; font-size:1.1rem; font-weight:700; border:none; border-radius:30px; cursor:pointer;
-    background:linear-gradient(135deg,#ff6bd6,#ff00c8); color:#fff; box-shadow:0 4px 20px rgba(255,107,214,.4);
+    background:linear-gradient(135deg,#00A3D6,#007BB5); color:#fff; box-shadow:0 4px 20px rgba(0,163,214,.4);
     transition:.2s; min-width:180px;
 }
-#overlay button:hover, #overlay button:active { transform:scale(1.05); box-shadow:0 6px 30px rgba(255,107,214,.6); }
+#overlay button:hover, #overlay button:active { transform:scale(1.05); box-shadow:0 6px 30px rgba(0,163,214,.6); }
 #ticket {
-    background:linear-gradient(135deg,#1a0a2e,#0d0d1a); border:2px solid #ffcc00; border-radius:20px; padding:2rem;
-    text-align:center; max-width:90%; box-shadow:0 0 30px rgba(255,204,0,.3);
+    background:linear-gradient(135deg,#1a0a2e,#0d0d1a); border:2px solid #00D4FF; border-radius:20px; padding:2rem;
+    text-align:center; max-width:90%; box-shadow:0 0 30px rgba(0,212,255,.3);
     animation:ticketPop .6s cubic-bezier(.34,1.56,.64,1);
 }
 @keyframes ticketPop { from {opacity:0; transform:scale(.8) rotate(-3deg);} to {opacity:1; transform:scale(1) rotate(0);} }
-#ticket h3 { color:#ffcc00; font-size:1.5rem; margin-bottom:1rem; text-shadow:0 0 10px #ffcc00; }
+#ticket h3 { color:#00D4FF; font-size:1.5rem; margin-bottom:1rem; text-shadow:0 0 10px #00D4FF; }
 #ticket p { color:#fff; font-size:1.1rem; line-height:1.6; white-space:pre-line; }
 .hearts { position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden; }
 .heart { position:absolute; font-size:1.5rem; animation:floatUp 3s ease-out forwards; }
@@ -74,7 +74,7 @@ canvas { background:#05050a; border:2px solid #3a0a4a; border-radius:16px;
 <div id="overlay">
     <h2 id="overlayTitle"></h2>
     <p id="overlayText"></p>
-    <button id="overlayBtn" onclick="closeOverlay()">OK</button>
+    <button id="overlayBtn" onclick="closeOverlay()">viu</button>
 </div>
 
 <script>
@@ -85,131 +85,197 @@ const ctx = canvas.getContext('2d');
 const COLS = canvas.width / GRID;
 const ROWS = canvas.height / GRID;
 
+// Pantone 305 C ≈ #00A3D6
+const PANTE_305 = '#00A3D6';
+const PANTE_305_LIGHT = '#00D4FF';
+const PANTE_305_DARK = '#007BB5';
+
 // ===== ESTADO =====
-let snake = [], dir = {x:1,y:0}, nextDir = {x:1,y:0};
-let food = {x:0,y:0}, score = 0, highScore = +localStorage.getItem('billyHS')||0;
-let running = false, paused = false, gameOver = false, won = false;
-let speed = 130, lastTime = 0;
-let particles = [], trail = [];
-let showMessageUntil = 0, currentMessage = '';
+let poodle = {x:5, y:10};
+let dir = {x:1, y:0};
+let nextDir = {x:1, y:0};
+let food = {x:0, y:0};
+let score = 0;
+let highScore = +localStorage.getItem('billyHS') || 0;
+let running = false;
+let paused = false;
+let gameOver = false;
+let won = false;
+let speed = 180; // mais lento = mais fácil
+let lastTime = 0;
+let particles = [];
+let trail = [];
+let showMessageUntil = 0;
 let fruitsEaten = 0;
 
 const COMPLIMENTS = [
-    "Yasmim, você é o meu amor 💖",
-    "Minha princesa, você é incrível ✨",
-    "Você ilumina meus dias ☀️",
-    "Que sorte a minha te ter 🍀",
-    "Você é meu sonho realizado 🌙",
-    "Te amo mais a cada dia 💕",
-    "Minha rainha, meu tudo 👑",
-    "Você é perfeita do seu jeito 🦄",
-    "Obrigado por existir 🙏",
-    "Meu amor por você não tem fim ♾️",
-    "Você faz meu coração bater mais forte 💓",
-    "Linda por fora, linda por dentro 🌸",
-    "Minha pessoa favorita no mundo 🌍",
-    "Com você tudo fica melhor 🌈",
-    "Você é minha felicidade 😍"
+    "Você é incrivel! ♡",
+    "Eu sou apaixonado no teu cabelo minha rapunzel ♡",
+    "Teus olhinhos me ganham facil facil ♡",
+    "Tua risada é tão contagiante ♡",
+    "Você é tão esforçada que Atlas sentiria inveja ♡",
+    "O azul é a cor das paredes da casa do Pai(Deus) e é justamente a cor favorita da minha maior benção ♡",
+    "Você alegra não só o meu dia mas minha vida todinha ♡",
+    "O presente ao teu lado faz o passado parecer insignificante e o futuro cada vez mais precioso ♡",
+    "Pausa pra linguinha boba que sempre nos tira um sorriso ♡",
+    "Você é um exemplo de pessoa meu amor ♡",
+    "A cada dia que passa me torno mais teu fã ♡",
+    "A melhor namorada de todo esse mundo ♡",
+    "Te ver sorrir é o meu combustível pra continuar ♡",
+    "JM seu astral 1min05seg ♡",
+    "Meu amor por ti é maior do que minha cabeça ♡",
+    "Nunca medir esforço quando o assunto for te ver feliz ♡",
+    "Você é luz na vida de todos que lhe cercam mor ♡",
+    "Obrigado por ser o amor da minha vida ♡",
+    "Eu te vivo!! ♡"
 ];
 
 const MILESTONE_MESSAGES = {
-    10: "O Juan te ama de forma imensurável, cada dia mais 💖",
-    20: "Eu sempre soube que você ganharia, pois minha princesa é incrível! 🏆✨"
+    10: "O Juan te ama de forma imensurável, cada dia mais ♡",
+    20: "Eu sempre soube que você ganharia, pois minha princesa é incrível! ♡"
 };
 
 document.getElementById('highScore').textContent = 'Recorde: ' + highScore;
 
-// ===== POODLE DESENHO =====
-function drawPoodle(x, y, isHead, index, total) {
-    const cx = x + GRID/2, cy = y + GRID/2;
+// ===== POODLE PRETO DESENHO (único, não cresce) =====
+function drawPoodle(x, y) {
+    const cx = x + GRID/2;
+    const cy = y + GRID/2;
     const r = GRID/2 - 2;
-    const hue = 280 + (index/total)*40;
 
-    ctx.shadowColor = `hsl(${hue},80%,60%)`;
-    ctx.shadowBlur = isHead ? 20 : 10;
+    // Sombra/brilho azul suave
+    ctx.shadowColor = 'rgba(0,163,214,0.5)';
+    ctx.shadowBlur = 25;
 
+    // Corpo principal - PRETO PROFUNDO
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    grad.addColorStop(0, '#2a0a1a');
-    grad.addColorStop(0.5, '#1a0510');
-    grad.addColorStop(1, '#0d0208');
+    grad.addColorStop(0, '#1a0a12');
+    grad.addColorStop(0.4, '#0d0508');
+    grad.addColorStop(1, '#050203');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI*2);
     ctx.fill();
 
-    ctx.fillStyle = '#3a0a2a';
+    // Topete fofo (cinza escuro)
+    ctx.fillStyle = '#2a1a22';
     ctx.beginPath();
-    ctx.arc(cx, cy - r*0.7, r*0.65, Math.PI, 0);
+    ctx.arc(cx, cy - r*0.65, r*0.7, Math.PI, 0);
+    ctx.fill();
+    // Brilho do topete
+    ctx.fillStyle = '#3a2a32';
+    ctx.beginPath();
+    ctx.arc(cx, cy - r*0.7, r*0.45, Math.PI, 0);
     ctx.fill();
 
-    ctx.fillStyle = '#2a0a1a';
+    // Orelhas caídas (preto)
+    ctx.fillStyle = '#1a0a12';
+    // Orelha esquerda
     ctx.beginPath();
-    ctx.ellipse(cx - r*0.7, cy - r*0.2, r*0.4, r*0.7, -0.3, 0, Math.PI*2);
+    ctx.ellipse(cx - r*0.75, cy - r*0.15, r*0.45, r*0.8, -0.35, 0, Math.PI*2);
+    ctx.fill();
+    // Orelha direita
+    ctx.beginPath();
+    ctx.ellipse(cx + r*0.75, cy - r*0.15, r*0.45, r*0.8, 0.35, 0, Math.PI*2);
+    ctx.fill();
+
+    // Detalhe interno das orelhas (azul Pantone suave)
+    ctx.fillStyle = PANTE_305;
+    ctx.globalAlpha = 0.3;
+    ctx.beginPath();
+    ctx.ellipse(cx - r*0.75, cy - r*0.15, r*0.25, r*0.5, -0.35, 0, Math.PI*2);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(cx + r*0.7, cy - r*0.2, r*0.4, r*0.7, 0.3, 0, Math.PI*2);
+    ctx.ellipse(cx + r*0.75, cy - r*0.15, r*0.25, r*0.5, 0.35, 0, Math.PI*2);
     ctx.fill();
+    ctx.globalAlpha = 1;
 
-    if (isHead) {
-        ctx.fillStyle = '#fff';
-        const eyeY = cy - r*0.15;
-        const eyeX = r*0.25;
-        ctx.beginPath(); ctx.arc(cx - eyeX, eyeY, r*0.18, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + eyeX, eyeY, r*0.18, 0, Math.PI*2); ctx.fill();
+    // Olhos GRANDES e expressivos
+    const eyeY = cy - r*0.1;
+    const eyeX = r*0.28;
+    const eyeR = r*0.18;
 
-        ctx.fillStyle = '#ff6bd6';
-        let px = 0, py = 0;
-        if (dir.x === 1) px = r*0.08;
-        else if (dir.x === -1) px = -r*0.08;
-        if (dir.y === 1) py = r*0.08;
-        else if (dir.y === -1) py = -r*0.08;
-        ctx.beginPath(); ctx.arc(cx - eyeX + px, eyeY + py, r*0.09, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + eyeX + px, eyeY + py, r*0.09, 0, Math.PI*2); ctx.fill();
+    // Branco dos olhos
+    ctx.fillStyle = '#fff';
+    ctx.shadowColor = 'rgba(0,163,214,0.5)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(cx - eyeX, eyeY, eyeR, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + eyeX, eyeY, eyeR, 0, Math.PI*2); ctx.fill();
 
-        ctx.fillStyle = 'rgba(255,255,255,.8)';
-        ctx.beginPath(); ctx.arc(cx - eyeX + px - 1, eyeY + py - 1, 1.5, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + eyeX + px - 1, eyeY + py - 1, 1.5, 0, Math.PI*2); ctx.fill();
+    // Íris azul Pantone
+    ctx.fillStyle = PANTE_305;
+    ctx.shadowBlur = 0;
+    let px = 0, py = 0;
+    if (dir.x === 1) px = eyeR*0.35;
+    else if (dir.x === -1) px = -eyeR*0.35;
+    if (dir.y === 1) py = eyeR*0.35;
+    else if (dir.y === -1) py = -eyeR*0.35;
+    ctx.beginPath(); ctx.arc(cx - eyeX + px, eyeY + py, eyeR*0.55, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + eyeX + px, eyeY + py, eyeR*0.55, 0, Math.PI*2); ctx.fill();
 
-        ctx.fillStyle = '#ff6bd6';
-        ctx.beginPath(); ctx.arc(cx, cy + r*0.15, 3, 0, Math.PI*2); ctx.fill();
+    // Pupila preta
+    ctx.fillStyle = '#050203';
+    ctx.beginPath(); ctx.arc(cx - eyeX + px, eyeY + py, eyeR*0.25, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + eyeX + px, eyeY + py, eyeR*0.25, 0, Math.PI*2); ctx.fill();
 
-        ctx.shadowBlur = 0;
-        ctx.font = 'bold 11px Segoe UI';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#ffcc00';
-        ctx.strokeStyle = '#0d0208';
-        ctx.lineWidth = 3;
-        ctx.strokeText('Billy', cx, cy - r - 6);
-        ctx.fillText('Billy', cx, cy - r - 6);
+    // Brilho nos olhos (catch light)
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath(); ctx.arc(cx - eyeX + px - eyeR*0.15, eyeY + py - eyeR*0.15, eyeR*0.18, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + eyeX + px - eyeR*0.15, eyeY + py - eyeR*0.15, eyeR*0.18, 0, Math.PI*2); ctx.fill();
+
+    // Nariz (preto com brilho azul)
+    ctx.fillStyle = '#0a0508';
+    ctx.beginPath(); ctx.arc(cx, cy + r*0.18, r*0.12, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = PANTE_305;
+    ctx.beginPath(); ctx.arc(cx - 1, cy + r*0.15, 2, 0, Math.PI*2); ctx.fill();
+
+    // Bigodes
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 1.5;
+    for (let i=-1;i<=1;i++) {
+        ctx.beginPath(); ctx.moveTo(cx - r*0.35, cy + r*0.25 + i*3); ctx.lineTo(cx - r*0.6, cy + r*0.25 + i*3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + r*0.35, cy + r*0.25 + i*3); ctx.lineTo(cx + r*0.6, cy + r*0.25 + i*3); ctx.stroke();
     }
+
+    // Nome "Billy" acima da cabeça
+    ctx.shadowBlur = 0;
+    ctx.font = 'bold 12px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#00D4FF';
+    ctx.strokeStyle = '#050203';
+    ctx.lineWidth = 4;
+    ctx.strokeText('Billy', cx, cy - r - 8);
+    ctx.fillText('Billy', cx, cy - r - 8);
 
     ctx.shadowBlur = 0;
 }
 
-// ===== COMIDA (FRUTINHA) =====
+// ===== COMIDA (FRUTINHA MORANGO) =====
 function drawFood() {
-    const fx = food.x*GRID + GRID/2, fy = food.y*GRID + GRID/2;
-    const pulse = Math.sin(Date.now()/150)*0.2 + 0.9;
+    const fx = food.x*GRID + GRID/2;
+    const fy = food.y*GRID + GRID/2;
+    const pulse = Math.sin(Date.now()/150)*0.15 + 0.9;
     const r = GRID/2 * pulse;
 
+    // Brilho pulsante azul
     const grad = ctx.createRadialGradient(fx, fy, 0, fx, fy, r);
-    grad.addColorStop(0, '#ff6bd6');
-    grad.addColorStop(0.5, '#ff00c8');
-    grad.addColorStop(1, '#cc0099');
+    grad.addColorStop(0, PANTE_305_LIGHT);
+    grad.addColorStop(0.5, PANTE_305);
+    grad.addColorStop(1, PANTE_305_DARK);
     ctx.fillStyle = grad;
-    ctx.shadowColor = '#ff6bd6';
-    ctx.shadowBlur = 25 * pulse;
+    ctx.shadowColor = PANTE_305;
+    ctx.shadowBlur = 30 * pulse;
     ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI*2); ctx.fill();
 
+    // Morango
     ctx.shadowBlur = 0;
-    ctx.fillStyle = '#fff';
-    ctx.font = `${GRID*0.6}px Arial`;
+    ctx.font = `${GRID*0.7}px Arial`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('🍓', fx, fy + 2);
 }
 
-// ===== PARTÍCULAS CORAÇÃO =====
+// ===== PARTÍCULAS CORAÇÃO BRANCO =====
 function spawnHearts(x, y, count) {
     for (let i=0;i<count;i++) {
         particles.push({
@@ -217,21 +283,24 @@ function spawnHearts(x, y, count) {
             vx: (Math.random()-0.5)*3,
             vy: (Math.random()-0.5)*3 - 1,
             life: 1,
-            size: 12 + Math.random()*8,
+            size: 14 + Math.random()*10,
             rotation: Math.random()*Math.PI*2,
             rotSpeed: (Math.random()-0.5)*0.1
         });
     }
+    // Corações DOM flutuantes (brancos)
     for (let i=0;i<count;i++) {
         const heart = document.createElement('div');
         heart.className = 'heart';
-        heart.textContent = ['💖','💕','💗','💓','💘','💝'][Math.floor(Math.random()*6)];
-        heart.style.left = (x + (Math.random()-0.5)*40) + 'px';
-        heart.style.top = (y + (Math.random()-0.5)*40) + 'px';
-        heart.style.fontSize = (16 + Math.random()*12) + 'px';
-        heart.style.animationDuration = (2 + Math.random()*2) + 's';
+        heart.textContent = '♡';
+        heart.style.left = (x + (Math.random()-0.5)*50) + 'px';
+        heart.style.top = (y + (Math.random()-0.5)*50) + 'px';
+        heart.style.fontSize = (20 + Math.random()*14) + 'px';
+        heart.style.color = '#fff';
+        heart.style.textShadow = '0 0 10px rgba(0,163,214,0.8)';
+        heart.style.animationDuration = (2.5 + Math.random()*2) + 's';
         document.getElementById('hearts').appendChild(heart);
-        setTimeout(() => heart.remove(), 4000);
+        setTimeout(() => heart.remove(), 4500);
     }
 }
 
@@ -244,7 +313,8 @@ function drawParticles() {
         ctx.font = `${p.size}px Arial`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('💖', 0, 0);
+        ctx.fillStyle = '#fff';
+        ctx.fillText('♡', 0, 0);
         ctx.restore();
     });
 }
@@ -252,7 +322,7 @@ function drawParticles() {
 function updateParticles() {
     for (let i=particles.length-1;i>=0;i--) {
         const p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.015; p.rotation += p.rotSpeed;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.012; p.rotation += p.rotSpeed;
         if (p.life <= 0) particles.splice(i,1);
     }
 }
@@ -264,7 +334,6 @@ function showMessage(title, text, duration = 5000) {
     document.getElementById('overlay').classList.remove('hidden');
     paused = true;
     showMessageUntil = Date.now() + duration;
-    currentMessage = text;
 }
 
 function closeOverlay() {
@@ -272,7 +341,6 @@ function closeOverlay() {
     if (!gameOver && !won) {
         paused = false;
         lastTime = performance.now();
-        requestAnimationFrame(loop);
     }
 }
 
@@ -285,41 +353,43 @@ function checkAutoClose() {
 
 // ===== LÓGICA DO JOGO =====
 function spawnFood() {
-    let occupied = new Set(snake.map(s => s.x + ',' + s.y));
+    let occupied = new Set([poodle.x + ',' + poodle.y]);
     let empty = [];
     for (let y=0;y<ROWS;y++) for (let x=0;x<COLS;x++) if (!occupied.has(x+','+y)) empty.push({x,y});
     food = empty[Math.floor(Math.random()*empty.length)];
 }
 
 function resetGame() {
-    snake = [{x:5,y:10},{x:4,y:10},{x:3,y:10}];
-    dir = nextDir = {x:1,y:0};
+    poodle = {x:5, y:10};
+    dir = nextDir = {x:1, y:0};
     score = 0; fruitsEaten = 0;
     document.getElementById('score').textContent = '0 / 20';
     spawnFood();
-    running = true; paused = false; gameOver = false; won = false; speed = 130;
+    running = true; paused = false; gameOver = false; won = false; speed = 180;
     particles = []; trail = [];
     document.getElementById('overlay').classList.add('hidden');
-    setTimeout(() => {
+    // Mensagem inicial
+    requestAnimationFrame(() => {
         showMessage(
-            "🐩 Billy's Adventure",
+            "Billy's Adventure",
             "Bora criar coragem que casa em Angra, Maverick, Ninja 400 e cavalo não caem do céu, uhuuuuul kkkkkkkkk 🏠🏍️🐴",
             7000
         );
-    }, 500);
+    });
     requestAnimationFrame(loop);
 }
 
 function update() {
     if (paused || gameOver || won) return;
     dir = {...nextDir};
-    const head = {x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+    const head = {x:poodle.x+dir.x, y:poodle.y+dir.y};
 
-    if (head.x<0 || head.x>=COLS || head.y<0 || head.y>=ROWS || snake.some(s=>s.x===head.x&&s.y===head.y)) {
+    // Paredes = game over
+    if (head.x<0 || head.x>=COLS || head.y<0 || head.y>=ROWS) {
         endGame(); return;
     }
 
-    snake.unshift(head);
+    poodle = head;
     trail.unshift({x:head.x*GRID+GRID/2, y:head.y*GRID+GRID/2, life:1});
 
     if (head.x===food.x && head.y===food.y) {
@@ -334,77 +404,90 @@ function update() {
         }
 
         spawnFood();
-        speed = Math.max(70, 130 - fruitsEaten*2);
+        speed = Math.max(120, 180 - fruitsEaten*2); // fica um pouco mais rápido mas ainda fácil
 
+        // Partículas
         const hx = head.x*GRID+GRID/2, hy = head.y*GRID+GRID/2;
-        spawnHearts(hx, hy, 8);
+        spawnHearts(hx, hy, 10);
 
+        // Mensagem de elogio
         const compliment = COMPLIMENTS[Math.floor(Math.random()*COMPLIMENTS.length)];
-        showMessage("💖 Frutinha coletada!", compliment, 5000);
+        showMessage("Frutinha coletada!", compliment, 5000);
 
+        // Marcos especiais
         if (MILESTONE_MESSAGES[fruitsEaten]) {
             setTimeout(() => {
-                showMessage("✨ Momento Especial", MILESTONE_MESSAGES[fruitsEaten], 7000);
-            }, 500);
+                showMessage("Momento Especial", MILESTONE_MESSAGES[fruitsEaten], 7000);
+            }, 600);
         }
 
+        // Vitória
         if (fruitsEaten >= 20) {
             setTimeout(() => {
                 winGame();
-            }, 500);
+            }, 600);
         }
-    } else {
-        snake.pop();
     }
-    if (trail.length > snake.length+5) trail.pop();
+    if (trail.length > 10) trail.pop();
 }
 
 function draw() {
+    // Fundo
     ctx.fillStyle = '#05050a';
     ctx.fillRect(0,0,canvas.width,canvas.height);
 
-    ctx.strokeStyle = 'rgba(255,107,214,.02)';
+    // Grade sutil azul
+    ctx.strokeStyle = 'rgba(0,163,214,.02)';
     ctx.lineWidth = 1;
     for (let x=0;x<=canvas.width;x+=GRID) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
     for (let y=0;y<=canvas.height;y+=GRID) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
 
+    // Rastro
     trail.forEach((t,i) => {
-        const alpha = t.life * 0.2 * (1 - i/trail.length);
+        const alpha = t.life * 0.18 * (1 - i/trail.length);
         ctx.beginPath();
         ctx.arc(t.x, t.y, GRID/2 * t.life, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(255,107,214,${alpha})`;
+        ctx.fillStyle = `rgba(0,163,214,${alpha})`;
         ctx.fill();
-        t.life *= 0.9;
+        t.life *= 0.88;
     });
 
+    // Comida
     drawFood();
 
-    snake.forEach((seg,i) => drawPoodle(seg.x*GRID, seg.y*GRID, i===0, i, snake.length));
+    // Billy (poodle preto único)
+    drawPoodle(poodle.x*GRID, poodle.y*GRID);
 
+    // Partículas
     drawParticles();
     updateParticles();
 }
 
 function endGame() {
     gameOver = true; running = false;
-    showMessage("🐩 Game Over", `Billy comeu ${fruitsEaten} frutinhas!\nTente novamente, minha princesa! 💕`, 0);
+    showMessage("Game Over", `Billy comeu ${fruitsEaten} frutinhas!\nTente novamente, minha princesa!`, 0);
     document.getElementById('overlayBtn').textContent = 'Tentar Novamente';
-    document.getElementById('overlayBtn').onclick = resetGame;
+    document.getElementById('overlayBtn').onclick = () => {
+        document.getElementById('overlayBtn').onclick = closeOverlay;
+        document.getElementById('overlayBtn').textContent = 'viu';
+        resetGame();
+    };
 }
 
 function winGame() {
     won = true; running = false; paused = true;
     document.getElementById('overlay').innerHTML = `
-        <h2>🏆 VOCÊ GANHOU!</h2>
-        <p>Eu sempre soube que você ganharia,\npois minha princesa é incrível! ✨👑</p>
+        <h2>VOCÊ GANHOU!</h2>
+        <p>Eu sempre soube que você ganharia,\npois minha princesa é incrível!</p>
         <div id="ticket">
-            <h3>🎫 VALE PEDIDO</h3>
-            <p>Tire print e peça o que quiser\npara o Juan\n\nTe amo!! 💖</p>
+            <h3>VALE PEDIDO</h3>
+            <p>Tire print e peça o que quiser\npara o Juan\n\nTe amo!! ♡</p>
         </div>
         <button onclick="resetGame()">Jogar Novamente</button>
     `;
     document.getElementById('overlay').classList.remove('hidden');
-    for (let i=0;i<30;i++) setTimeout(() => spawnHearts(Math.random()*canvas.width, canvas.height+20, 1), i*100);
+    // Chuva de corações
+    for (let i=0;i<40;i++) setTimeout(() => spawnHearts(Math.random()*canvas.width, canvas.height+20, 1), i*80);
 }
 
 function loop(ts) {
@@ -439,6 +522,7 @@ document.querySelectorAll('#controls button').forEach(btn => {
     });
 });
 
+// Swipe touch
 let touchStart = null;
 canvas.addEventListener('touchstart', e => {
     touchStart = {x:e.touches[0].clientX, y:e.touches[0].clientY};
@@ -458,6 +542,7 @@ canvas.addEventListener('touchend', e => {
 
 canvas.addEventListener('touchmove', e => e.preventDefault(), {passive:false});
 
+// Iniciar
 resetGame();
 </script>
 </body>

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("attop")</script>
 <title>Jacaré Auto Elétrica e Mecânica | Oficina em Carapicuíba – SP</title>
 <meta name="claude:search" content="Site de oficina mecânica e auto elétrica com um scanner raio-X interativo: um carro esportivo em 3D gira sozinho, e ao tocar no sintoma o capô abre e as peças que podem causar o problema sobem com uma etiqueta e aparece a provável causa com botão de orçamento no WhatsApp. Visual escuro com amarelo, verde e brilhos laranja e azul, serviços, avaliações e contato.">
 <meta name="description" content="Mecânica e auto elétrica em Carapicuíba: revisão, freios, suspensão, injeção eletrônica, ar-condicionado e bateria. Faça o diagnóstico rápido e peça orçamento no WhatsApp.">
@@ -215,6 +216,10 @@ h2.t{font:800 clamp(28px,4.2vw,46px)/1.06 var(--fh);letter-spacing:-.03em;margin
 .info small{display:block;color:var(--dim);font-size:13px}
 
 footer{padding:40px 16px 100px;text-align:center;color:var(--dim);font-size:14px}
+/* no topo só fica o botão do hero; o do cabeçalho e o flutuante aparecem ao rolar */
+.fab,header .btn.sm{transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s}
+.attop .fab{opacity:0;visibility:hidden;transform:scale(.5) translateY(24px);transition:opacity .25s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.attop header .btn.sm{opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .3s var(--ease),visibility 0s .3s}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
 .fab svg{width:30px;height:30px;fill:#fff}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
@@ -505,7 +510,9 @@ const grp=new Map();$$(".rv").forEach(e=>{const p=e.parentNode,k=grp.get(p)||0;g
 
 /* progresso + marca */
 const mk=$("#mark"),pg=$("#prog");let tk=0;
-addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{const h=document.documentElement;pg.style.transform="scaleX("+(scrollY/((h.scrollHeight-innerHeight)||1))+")";mk.style.transform="rotate("+scrollY*.08+"deg)";tk=0})},{passive:true});
+const heroEl=$(".hero"),root=document.documentElement;
+const topChk=()=>{const b=heroEl.getBoundingClientRect().bottom;root.classList.toggle("attop",b>innerHeight*.55)};topChk();addEventListener("resize",topChk);
+addEventListener("scroll",()=>{topChk();if(tk)return;tk=requestAnimationFrame(()=>{const h=document.documentElement;pg.style.transform="scaleX("+(scrollY/((h.scrollHeight-innerHeight)||1))+")";mk.style.transform="rotate("+scrollY*.08+"deg)";tk=0})},{passive:true});
 
 /* fundo: partículas */
 {

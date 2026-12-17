@@ -152,6 +152,21 @@ h1 span{color:var(--acc)}
 .res .meta .u-alta{background:rgba(255,106,43,.16);border-color:rgba(255,106,43,.5);color:#ffc4a8}
 .res .meta .u-media{background:rgba(244,229,26,.12);border-color:rgba(244,229,26,.4);color:#f7ef8f}
 .res .meta .u-baixa{background:rgba(126,214,58,.12);border-color:rgba(126,214,58,.4);color:#c4f0a0}
+.res .mdl{display:block;margin:0 0 14px}
+.res .mdl span{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.res .mdl input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:500 16px var(--f);padding:0 14px;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.res .mdl input::placeholder{color:var(--dim)}
+.res .mdl input:focus{outline:none;border-color:var(--acc);background:rgba(244,229,26,.06)}
+.trip .box{border-radius:32px;padding:clamp(28px,5vw,52px) clamp(20px,4.5vw,48px);background:linear-gradient(160deg,rgba(79,216,255,.13),rgba(14,17,22,.6) 55%);border:1px solid var(--line2);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,48px);align-items:center;position:relative;overflow:hidden}
+.trip .box::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(79,216,255,.25),transparent 70%);pointer-events:none}
+.trip .kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--xr);margin-bottom:12px}
+.trip h2{font:800 clamp(28px,4vw,44px)/1.06 var(--fh);letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance}
+.trip p{color:var(--mut);margin:0 0 24px;max-width:30em}
+.trip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trip li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14px;line-height:1.35}
+.trip li b{display:block;font-size:15px;color:var(--ink)}
+.trip li small{color:var(--mut);font-size:13px}
+.trip li svg{flex:none;width:20px;height:20px;margin-top:1px;stroke:var(--acc2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .res em{display:block;margin-top:10px;font-size:12px;color:var(--dim);font-style:normal}
 .res .in{animation:up .5s var(--ease)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
@@ -210,6 +225,7 @@ footer{padding:40px 16px 100px;text-align:center;color:var(--dim);font-size:14px
   .stage{margin:0 -22px}#car3d{width:100%;margin:0;aspect-ratio:4/3}
   .console{grid-template-columns:1fr}
   .cta .box{grid-template-columns:1fr}
+  .trip .box{grid-template-columns:1fr}
 }
 @media(max-width:760px){nav{display:none}}
 @media(max-width:600px){
@@ -223,7 +239,8 @@ footer{padding:40px 16px 100px;text-align:center;color:var(--dim);font-size:14px
   .tag{font-size:10px;padding:5px 7px}
   .res .lbl span+span{display:none}
   header .logo b{font-size:26px}header .logo small{font-size:7px}
-  .cta .btn{width:100%;padding:0 16px;font-size:15px}
+  .cta .btn,.trip .btn{width:100%;padding:0 16px;font-size:15px}
+  .trip li{padding:10px 11px;gap:7px;font-size:13px}.trip li b{font-size:14px}.trip li small{font-size:12px}.trip li svg{width:17px;height:17px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
 </style>
@@ -282,6 +299,16 @@ footer{padding:40px 16px 100px;text-align:center;color:var(--dim);font-size:14px
   <p class="sub rv">Do básico ao mais técnico, tudo no mesmo lugar aqui em Carapicuíba: a parte mecânica e a elétrica ficam com a mesma equipe.</p>
   <div class="grid" id="svc"></div>
 </div></section>
+
+<section class="trip" id="viagem"><div class="wrap"><div class="box rv">
+  <div>
+    <span class="kick" id="tripKick"></span>
+    <h2 id="tripH"></h2>
+    <p id="tripP"></p>
+    <a class="btn" href="#" id="tripBtn"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span id="tripCta"></span></a>
+  </div>
+  <ul id="tripList"></ul>
+</div></div></section>
 
 <section id="como"><div class="wrap">
   <h2 class="t rv">Como funciona</h2>
@@ -423,6 +450,15 @@ const S=[["rev","Troca de óleo e revisão","Óleo e filtros certos para o seu m
 $("#svc").innerHTML=S.map(s=>'<article class="tilt rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[s[0]]+'</svg></div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><a class="go" href="#" data-wa="Olá! '+s[3]+'">Pedir orçamento '+arrow+'</a></article>').join("");
 $$("[data-wa]").forEach(a=>wa(a,a.dataset.wa));
 
+/* ===== REVISÃO DA ÉPOCA (troca sozinha conforme o mês) ===== */
+{const mes=new Date().getMonth()+1,viagem=[12,1,2,7].includes(mes);
+ const T=viagem?{k:mes===7?"FÉRIAS DE JULHO":"FÉRIAS E FIM DE ANO",h:"Vai pegar estrada? Revisa antes.",p:"Uma conferida antes da viagem evita susto no meio do caminho. A gente olha os itens que mais dão problema na estrada.",c:"Agendar revisão de viagem",w:"Olá! Vou viajar e quero agendar uma revisão de viagem."}
+  :{k:"REVISÃO PREVENTIVA",h:"Melhor prevenir do que ficar na rua.",p:"Uma revisão de tempos em tempos sai mais barato que o conserto. A gente confere os itens que mais costumam dar problema.",c:"Agendar revisão preventiva",w:"Olá! Quero agendar uma revisão preventiva."};
+ const L=[["Pneus e estepe","calibragem e desgaste"],["Freios","pastilhas, discos e fluido"],["Óleo e filtros","nível e prazo de troca"],["Arrefecimento","água, mangueiras e ventoinha"],["Bateria e elétrica","carga, luzes e setas"],["Suspensão","amortecedores e barulhos"]];
+ const ck='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ $("#tripKick").textContent=T.k;$("#tripH").textContent=T.h;$("#tripP").textContent=T.p;$("#tripCta").textContent=T.c;wa($("#tripBtn"),T.w);
+ $("#tripList").innerHTML=L.map(x=>'<li class="rv">'+ck+'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div></li>').join("");}
+
 /* ===== SCANNER ===== */
 const D=[
  {z:"freio",s:"FREIOS",cx:760,cy:332,n:"Barulho ao frear",t:"Pastilhas ou discos de freio",u:["alta","Urgência alta: não adie"],d:"Chiado ou rangido costuma indicar pastilhas gastas. Freio é segurança, não deixe para depois."},
@@ -441,11 +477,14 @@ function pick(i,fromChip){
   $$(".chip",ch).forEach((c,k)=>c.setAttribute("aria-pressed",k===i?"true":"false"));
   dispatchEvent(new CustomEvent("sintoma",{detail:x.z}));
   rs.classList.add("hot");
-  rs.innerHTML='<div class="in"><div class="lbl"><span>PEÇA SUSPEITA ENCONTRADA</span><span>'+x.n.toUpperCase()+'</span></div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="meta"><span class="u-'+x.u[0]+'">'+x.u[1]+'</span><span>Diagnóstico confirmado só na oficina</span></div><a class="btn" href="#"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento disso</a></div>';
-  wa($("a",rs),"Olá! Fiz o diagnóstico rápido no site. Meu carro está assim: "+x.n.toLowerCase()+" (provável: "+x.t.toLowerCase()+"). Podem avaliar?");
+  rs.innerHTML='<div class="in"><div class="lbl"><span>PEÇA SUSPEITA ENCONTRADA</span><span>'+x.n.toUpperCase()+'</span></div><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="meta"><span class="u-'+x.u[0]+'">'+x.u[1]+'</span><span>Diagnóstico confirmado só na oficina</span></div><label class="mdl"><span>Qual é o seu carro? (opcional)</span><input type="text" id="mdl" maxlength="40" autocomplete="off" placeholder="Ex.: Gol 2015" enterkeyhint="done"></label><a class="btn" href="#"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento disso</a></div>';
+  const inp=$("#mdl"),bt=$("a",rs);try{inp.value=localStorage.getItem("jacare-carro")||""}catch(e){}
+  const upd=()=>{const c=inp.value.trim().replace(/\s+/g," ");try{localStorage.setItem("jacare-carro",c)}catch(e){}
+    wa(bt,"Olá! Fiz o diagnóstico rápido no site. "+(c?"Tenho um "+c+" e ele está assim: ":"Meu carro está assim: ")+x.n.toLowerCase()+" (provável: "+x.t.toLowerCase()+"). Podem avaliar?")};
+  inp.addEventListener("input",upd);inp.addEventListener("keydown",e=>{if(e.key==="Enter")inp.blur()});upd();
   if(fromChip&&innerWidth<980){const r=stage.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-120)stage.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})}
 }
-rs.innerHTML='<div><div class="lbl"><span>SCANNER PRONTO</span><span>AGUARDANDO</span></div><h3>Qual é o problema do seu carro?</h3><p>Escolha um sintoma. O scanner mostra a peça que costuma causar isso e você já manda o pedido de orçamento pronto no WhatsApp.</p></div>';
+rs.innerHTML='<div><div class="lbl"><span>SCANNER PRONTO</span><span>AGUARDANDO</span></div><h3>Qual é o problema do seu carro?</h3><p>Escolha um sintoma. O scanner mostra a peça que costuma causar isso e você já manda o pedido de orçamento pronto no WhatsApp, com o modelo do seu carro.</p></div>';
 
 /* botões: magnético + onda */
 $$(".btn").forEach(b=>{

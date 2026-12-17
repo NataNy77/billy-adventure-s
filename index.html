@@ -73,8 +73,14 @@ h1 span{color:var(--acc)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
 .stage{position:relative;touch-action:pan-y}
-#car3d{display:block;width:calc(100% + 60px);margin-right:-60px;aspect-ratio:16/11;touch-action:pan-y;cursor:grab}
+#car3d{display:block;width:100%;aspect-ratio:16/10;touch-action:pan-y;cursor:grab}
 #car3d:active{cursor:grabbing}
+.carbox{position:relative}
+.stage .panel{margin-top:12px}
+.stage .diagp{margin-top:-6px;position:relative;z-index:1}
+.stage .diagp h2{font-size:18px}
+.stage .diagp > p{margin-bottom:12px}
+@media(min-width:981px){.hero-top{grid-template-rows:auto 1fr;align-items:start}.ha{align-self:end;padding-top:40px}.hb{align-self:start}}
 .load3d{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;pointer-events:none;transition:opacity .5s}
 .hint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);margin:0;font-size:12px;color:var(--dim);white-space:nowrap;pointer-events:none}
 .labs .lab{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-100%);opacity:0;transition:opacity .35s;white-space:nowrap;text-align:center;z-index:2}
@@ -233,21 +239,21 @@ footer{padding:40px 16px 100px;text-align:center;color:var(--dim);font-size:14px
    </div>
 
    <div class="stage" id="stage">
-    <canvas id="car3d" aria-label="Carro em 3D. Arraste para os lados para girar e toque num sintoma para ver as peças."></canvas>
-    <div class="labs"></div>
-    <div class="load3d" id="load3d">Carregando o carro…</div>
-    <p class="hint">Arraste para girar · toque num sintoma</p>
+    <div class="carbox">
+     <canvas id="car3d" aria-label="Carro em 3D. Arraste para os lados para girar e toque num sintoma para ver as peças."></canvas>
+     <div class="labs"></div>
+     <div class="load3d" id="load3d">Carregando o carro…</div>
+     <p class="hint">Arraste para girar</p>
+    </div>
+    <div class="panel diagp" id="diagnostico">
+     <h2>Diagnóstico rápido</h2>
+     <p>Toque no que está acontecendo com o seu carro.</p>
+     <div class="chips" id="chips" role="group" aria-label="Sintomas"></div>
+    </div>
+    <div class="panel res" id="res" aria-live="polite"></div>
    </div>
   </div>
 
-  <div class="console" id="diagnostico">
-   <div class="panel">
-    <h2>Diagnóstico rápido</h2>
-    <p>Toque no que está acontecendo com o seu carro e veja as peças no carro acima.</p>
-    <div class="chips" id="chips" role="group" aria-label="Sintomas"></div>
-   </div>
-   <div class="panel res" id="res" aria-live="polite"></div>
-  </div>
  </div>
 
  <div class="strip" aria-hidden="true"><div id="mq"></div></div>
